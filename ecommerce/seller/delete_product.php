@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/../includes/bootstrap.php';require_seller();if(!hash_equals($_SESSION['csrf']??'',$_GET['token']??'')){http_response_code(419);exit('Invalid token.');}$id=(int)($_GET['id']??0);$s=$db->prepare("UPDATE products SET status='deleted' WHERE id=? AND seller_id=?");$s->bind_param('ii',$id,$_SESSION['user']['id']);$s->execute();flash('Listing removed.');redirect('seller/dashboard.php');

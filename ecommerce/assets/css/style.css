@@ -1,0 +1,1004 @@
+
+/* ==========================================================
+   BREW & BRINE - VERDURE INSPIRED THEME
+   Warm botanical colours / editorial tea shop design
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600;700&display=swap');
+
+.verdure-home {
+    --vd-cream: #f5f5f0;
+    --vd-white: #ffffff;
+    --vd-olive: #6f8e3f;
+    --vd-dark-olive: #58583c;
+    --vd-deep: #303c25;
+    --vd-gold: #bc9c4b;
+    --vd-text: #26291f;
+    --vd-muted: #858579;
+
+    background: var(--vd-cream);
+    color: var(--vd-text);
+    font-family: 'Jost', sans-serif;
+    overflow: hidden;
+}
+
+.verdure-home * {
+    box-sizing: border-box;
+}
+
+.verdure-home a {
+    text-decoration: none;
+}
+
+.verdure-home h1,
+.verdure-home h2,
+.verdure-home h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+}
+
+.verdure-home em {
+    font-weight: 400;
+    font-style: italic;
+}
+
+.verdure-home .vd-kicker {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: var(--vd-olive);
+}
+
+/* ==========================================================
+   HERO SLIDER
+========================================================== */
+
+.verdure-home .vd-hero {
+    min-height: 680px;
+    height: min(760px, 85vh);
+    position: relative;
+    background: #333b27;
+    overflow: hidden;
+}
+
+.verdure-home .vd-slides,
+.verdure-home .vd-slide {
+    position: absolute;
+    inset: 0;
+}
+
+.verdure-home .vd-slide {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.verdure-home .vd-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.verdure-home .vd-slide-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.06);
+    transition: transform 7s ease;
+}
+
+.verdure-home .vd-slide.active .vd-slide-image {
+    transform: scale(1);
+}
+
+.verdure-home .vd-slide-one .vd-slide-image {
+    background-image: url('https://images.unsplash.com/photo-1563911892437-1feda0179e1b?auto=format&fit=crop&w=2000&q=90');
+}
+
+.verdure-home .vd-slide-two .vd-slide-image {
+    background-image: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=2000&q=90');
+}
+
+.verdure-home .vd-slide-three .vd-slide-image {
+    background-image: url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=2000&q=90');
+}
+
+.verdure-home .vd-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,
+            rgba(20, 28, 17, .76) 0%,
+            rgba(20, 28, 17, .50) 42%,
+            rgba(20, 28, 17, .05) 100%);
+}
+
+.verdure-home .vd-slide-container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.verdure-home .vd-slide-content {
+    max-width: 650px;
+    color: #fff;
+    padding: 35px 0 60px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease .25s, transform .8s ease .25s;
+}
+
+.verdure-home .vd-slide.active .vd-slide-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.verdure-home .vd-slide-content .vd-kicker {
+    color: #e3d4a5;
+    margin-bottom: 23px;
+}
+
+.verdure-home .vd-slide-content h1 {
+    font-size: clamp(65px, 8vw, 112px);
+    line-height: .88;
+    letter-spacing: -2px;
+    color: #fff;
+    margin: 0 0 30px;
+}
+
+.verdure-home .vd-slide-content h1 em {
+    color: #d5d8ad;
+}
+
+.verdure-home .vd-slide-content p {
+    max-width: 470px;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(255,255,255,.85);
+    margin-bottom: 32px;
+}
+
+.verdure-home .vd-button {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 14px 23px;
+    border: 1px solid rgba(255,255,255,.7);
+    background: transparent;
+    color: #fff !important;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    font-weight: 700;
+    transition: .35s ease;
+}
+
+.verdure-home .vd-button span {
+    font-size: 19px;
+    line-height: 10px;
+    transition: transform .3s ease;
+}
+
+.verdure-home .vd-button:hover {
+    background: #fff;
+    color: var(--vd-deep) !important;
+    border-color: #fff;
+}
+
+.verdure-home .vd-button:hover span {
+    transform: translateX(5px);
+}
+
+.verdure-home .vd-slider-arrow {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: rgba(255,255,255,.05);
+    color: #fff;
+    font-size: 29px;
+    line-height: 1;
+    transition: .3s ease;
+}
+
+.verdure-home .vd-slider-arrow:hover {
+    background: #fff;
+    color: var(--vd-deep);
+}
+
+.verdure-home .vd-prev {
+    left: 28px;
+}
+
+.verdure-home .vd-next {
+    right: 28px;
+}
+
+.verdure-home .vd-slider-dots {
+    position: absolute;
+    z-index: 5;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.verdure-home .vd-slider-dots button {
+    width: 8px;
+    height: 8px;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    background: rgba(255,255,255,.5);
+    transition: .3s ease;
+}
+
+.verdure-home .vd-slider-dots button.active {
+    width: 27px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.verdure-home .vd-slide-number {
+    position: absolute;
+    z-index: 4;
+    right: 65px;
+    bottom: 32px;
+    color: rgba(255,255,255,.7);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.verdure-home .vd-slide-number span {
+    color: #fff;
+    font-size: 17px;
+    margin-right: 5px;
+}
+
+/* ==========================================================
+   INTRODUCTION
+========================================================== */
+
+.verdure-home .vd-intro {
+    padding: 120px 0;
+    background: #f5f5f0;
+}
+
+.verdure-home .vd-intro-image-wrap {
+    position: relative;
+    padding: 0 30px 30px 0;
+}
+
+.verdure-home .vd-intro-image-wrap::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 75%;
+    height: 80%;
+    background: #dfe4d2;
+    z-index: 0;
+}
+
+.verdure-home .vd-intro-image {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+}
+
+.verdure-home .vd-image-note {
+    position: absolute;
+    z-index: 2;
+    bottom: 50px;
+    right: 0;
+    padding: 18px 23px;
+    background: #6f8e3f;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+}
+
+.verdure-home .vd-image-note span {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.verdure-home .vd-image-note strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.verdure-home .vd-intro-content {
+    padding: 20px 0 20px 35px;
+}
+
+.verdure-home .vd-intro-content h2 {
+    font-size: clamp(45px, 5vw, 66px);
+    line-height: .98;
+    color: #303c25;
+    margin: 22px 0;
+}
+
+.verdure-home .vd-intro-content h2 em {
+    color: #71834e;
+}
+
+.verdure-home .vd-small-divider {
+    width: 48px;
+    height: 2px;
+    background: #bc9c4b;
+    margin: 25px 0;
+}
+
+.verdure-home .vd-intro-content p {
+    font-size: 14px;
+    line-height: 2;
+    color: #77796e;
+    margin-bottom: 17px;
+}
+
+.verdure-home .vd-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 16px;
+    color: #596c3d;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    border-bottom: 1px solid #9ba889;
+    padding-bottom: 9px;
+}
+
+.verdure-home .vd-text-link span {
+    font-size: 19px;
+    transition: transform .3s ease;
+}
+
+.verdure-home .vd-text-link:hover span {
+    transform: translateX(6px);
+}
+
+/* ==========================================================
+   CATEGORY STRIP
+========================================================== */
+
+.verdure-home .vd-category-strip {
+    padding: 0 0 105px;
+    background: #f5f5f0;
+}
+
+.verdure-home .vd-category-item {
+    min-height: 330px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+.verdure-home .vd-category-photo {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform .8s ease;
+}
+
+.verdure-home .vd-category-tea .vd-category-photo {
+    background-image: url('https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=1100&q=85');
+}
+
+.verdure-home .vd-category-pickle .vd-category-photo {
+    background-image: url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1100&q=85');
+}
+
+.verdure-home .vd-category-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(28,39,21,.78), rgba(28,39,21,.12));
+}
+
+.verdure-home .vd-category-item:hover .vd-category-photo {
+    transform: scale(1.07);
+}
+
+.verdure-home .vd-category-info {
+    position: relative;
+    z-index: 2;
+    padding: 45px;
+}
+
+.verdure-home .vd-category-info > span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #e3d8b6;
+}
+
+.verdure-home .vd-category-info h3 {
+    color: #fff;
+    font-size: 48px;
+    margin: 14px 0 4px;
+}
+
+.verdure-home .vd-category-info p {
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+}
+
+.verdure-home .vd-category-info strong {
+    display: inline-block;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 20px;
+}
+
+.verdure-home .vd-category-info strong i {
+    font-size: 17px;
+    font-style: normal;
+    margin-left: 10px;
+    transition: margin .3s ease;
+}
+
+.verdure-home .vd-category-item:hover .vd-category-info strong i {
+    margin-left: 17px;
+}
+
+/* ==========================================================
+   ONLINE SHOP
+========================================================== */
+
+.verdure-home .vd-shop-section {
+    background: #fff;
+    padding: 105px 0 110px;
+}
+
+.verdure-home .vd-section-heading {
+    max-width: 680px;
+    margin: 0 auto 55px;
+}
+
+.verdure-home .vd-section-heading h2 {
+    color: #303c25;
+    font-size: clamp(42px, 5vw, 61px);
+    line-height: 1.05;
+    margin: 16px 0;
+}
+
+.verdure-home .vd-section-heading h2 em {
+    color: #778a54;
+}
+
+.verdure-home .vd-section-heading p {
+    font-size: 14px;
+    color: #88897e;
+    line-height: 1.8;
+}
+
+/* Existing product component */
+
+.verdure-home .product-card,
+.verdure-home .card {
+    height: 100%;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    transition: transform .35s ease;
+}
+
+.verdure-home .product-card:hover,
+.verdure-home .card:hover {
+    transform: translateY(-7px);
+    box-shadow: none;
+}
+
+.verdure-home .product-card img,
+.verdure-home .card img {
+    width: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.verdure-home .product-card:hover img,
+.verdure-home .card:hover img {
+    transform: scale(1.045);
+}
+
+.verdure-home .product-card h3,
+.verdure-home .product-card h4,
+.verdure-home .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: #303c25;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.verdure-home .product-card p,
+.verdure-home .card-text {
+    color: #858579;
+    font-size: 12px;
+}
+
+.verdure-home .product-card .price,
+.verdure-home .card .price {
+    color: #6f8e3f;
+    font-weight: 700;
+}
+
+.verdure-home .product-card .btn,
+.verdure-home .card .btn {
+    border-radius: 0;
+    background: #6f8e3f;
+    border-color: #6f8e3f;
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .3s ease;
+}
+
+.verdure-home .product-card .btn:hover,
+.verdure-home .card .btn:hover {
+    background: #303c25;
+    border-color: #303c25;
+}
+
+.verdure-home .vd-shop-more {
+    margin-top: 55px;
+}
+
+.verdure-home .vd-button-dark {
+    color: #fff !important;
+    background: #6f8e3f;
+    border-color: #6f8e3f;
+}
+
+.verdure-home .vd-button-dark:hover {
+    background: #303c25;
+    border-color: #303c25;
+    color: #fff !important;
+}
+
+.verdure-home .vd-no-products {
+    padding: 65px 20px;
+    text-align: center;
+    background: #f5f5f0;
+}
+
+.verdure-home .vd-no-products-icon {
+    color: #82945e;
+    font-size: 42px;
+}
+
+.verdure-home .vd-no-products h3 {
+    color: #303c25;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.verdure-home .vd-no-products p {
+    color: #858579;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================
+   PROMOTIONAL SECTION
+========================================================== */
+
+.verdure-home .vd-promo-section {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    background: #303c25;
+    overflow: hidden;
+}
+
+.verdure-home .vd-promo-image {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1542728928-1413d1894ed1?auto=format&fit=crop&w=2000&q=90');
+    background-size: cover;
+    background-position: center;
+    opacity: .65;
+    transition: transform 8s ease;
+}
+
+.verdure-home .vd-promo-section:hover .vd-promo-image {
+    transform: scale(1.04);
+}
+
+.verdure-home .vd-promo-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(37,49,27,.88), rgba(37,49,27,.28));
+}
+
+.verdure-home .vd-promo-content {
+    max-width: 590px;
+    position: relative;
+    z-index: 2;
+    padding: 90px 0;
+}
+
+.verdure-home .vd-promo-content .vd-kicker {
+    color: #e0d2a4;
+}
+
+.verdure-home .vd-promo-content h2 {
+    font-size: clamp(48px, 6vw, 75px);
+    color: #fff;
+    line-height: .98;
+    margin: 22px 0;
+}
+
+.verdure-home .vd-promo-content h2 em {
+    color: #d9dfb5;
+}
+
+.verdure-home .vd-promo-content p {
+    color: rgba(255,255,255,.85);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 470px;
+    margin-bottom: 30px;
+}
+
+.verdure-home .vd-button-light {
+    background: #fff;
+    color: #303c25 !important;
+    border-color: #fff;
+}
+
+.verdure-home .vd-button-light:hover {
+    background: #dce5ca;
+    border-color: #dce5ca;
+}
+
+/* ==========================================================
+   EDITORIAL STORY
+========================================================== */
+
+.verdure-home .vd-story-section {
+    padding: 110px 0;
+    background: #f5f5f0;
+}
+
+.verdure-home .vd-story-card {
+    background: #fff;
+    height: 100%;
+}
+
+.verdure-home .vd-story-image {
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+    transition: transform .7s ease;
+}
+
+.verdure-home .vd-story-card {
+    overflow: hidden;
+}
+
+.verdure-home .vd-story-card:hover .vd-story-image {
+    transform: scale(1.035);
+}
+
+.verdure-home .vd-story-tea {
+    background-image: url('https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=1000&q=85');
+}
+
+.verdure-home .vd-story-pickle {
+    background-image: url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=85');
+}
+
+.verdure-home .vd-story-content {
+    padding: 30px 32px 35px;
+}
+
+.verdure-home .vd-story-content > span {
+    color: #81905d;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.verdure-home .vd-story-content h3 {
+    font-size: 34px;
+    color: #303c25;
+    margin: 12px 0;
+}
+
+.verdure-home .vd-story-content p {
+    color: #858579;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.verdure-home .vd-story-content a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #6f8e3f;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+}
+
+.verdure-home .vd-story-content a i {
+    font-size: 16px;
+    font-style: normal;
+    margin-left: 8px;
+    transition: margin .3s ease;
+}
+
+.verdure-home .vd-story-content a:hover i {
+    margin-left: 14px;
+}
+
+/* ==========================================================
+   SELLER SECTION
+========================================================== */
+
+.verdure-home .vd-seller-section {
+    padding: 100px 0;
+    background: #e9ecdf;
+}
+
+.verdure-home .vd-seller-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.verdure-home .vd-seller-content h2 {
+    color: #303c25;
+    font-size: clamp(47px, 6vw, 72px);
+    line-height: .98;
+    margin: 20px 0;
+}
+
+.verdure-home .vd-seller-content h2 em {
+    color: #71834e;
+}
+
+.verdure-home .vd-seller-content p {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: #77796e;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* ==========================================================
+   SCROLL REVEAL
+========================================================== */
+
+.verdure-home .vd-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.verdure-home .vd-reveal.vd-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================
+   HEADER AND FOOTER - HOMEPAGE ONLY
+========================================================== */
+
+body:has(.verdure-home) {
+    background: #f5f5f0;
+}
+
+body:has(.verdure-home) header,
+body:has(.verdure-home) .navbar {
+    background: #fff !important;
+    border-bottom: 1px solid #e9e9e0;
+    box-shadow: none;
+}
+
+body:has(.verdure-home) .navbar a {
+    color: #303c25;
+}
+
+body:has(.verdure-home) .navbar a:hover {
+    color: #6f8e3f;
+}
+
+body:has(.verdure-home) footer {
+    background: #303c25;
+    color: #fff;
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 991px) {
+    .verdure-home .vd-hero {
+        height: 650px;
+        min-height: 600px;
+    }
+
+    .verdure-home .vd-slide-content h1 {
+        font-size: 82px;
+    }
+
+    .verdure-home .vd-intro {
+        padding: 85px 0;
+    }
+
+    .verdure-home .vd-intro-content {
+        padding-left: 0;
+    }
+
+    .verdure-home .vd-intro-image {
+        height: 390px;
+    }
+}
+
+@media (max-width: 767px) {
+    .verdure-home .vd-hero {
+        min-height: 600px;
+        height: 78vh;
+        max-height: 720px;
+    }
+
+    .verdure-home .vd-slide-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(20,28,17,.78),
+            rgba(20,28,17,.38)
+        );
+    }
+
+    .verdure-home .vd-slide-content {
+        max-width: 90%;
+    }
+
+    .verdure-home .vd-slide-content h1 {
+        font-size: clamp(58px, 13vw, 78px);
+    }
+
+    .verdure-home .vd-slide-content p {
+        font-size: 13px;
+    }
+
+    .verdure-home .vd-slider-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 23px;
+    }
+
+    .verdure-home .vd-prev {
+        left: 12px;
+    }
+
+    .verdure-home .vd-next {
+        right: 12px;
+    }
+
+    .verdure-home .vd-slide-number {
+        right: 18px;
+        bottom: 30px;
+    }
+
+    .verdure-home .vd-intro {
+        padding: 70px 0;
+    }
+
+    .verdure-home .vd-intro-image {
+        height: 330px;
+    }
+
+    .verdure-home .vd-intro-content h2 {
+        font-size: 49px;
+    }
+
+    .verdure-home .vd-category-strip {
+        padding-bottom: 70px;
+    }
+
+    .verdure-home .vd-category-item {
+        min-height: 270px;
+    }
+
+    .verdure-home .vd-category-info {
+        padding: 30px;
+    }
+
+    .verdure-home .vd-category-info h3 {
+        font-size: 39px;
+    }
+
+    .verdure-home .vd-shop-section,
+    .verdure-home .vd-story-section {
+        padding: 75px 0;
+    }
+
+    .verdure-home .vd-section-heading {
+        margin-bottom: 38px;
+    }
+
+    .verdure-home .vd-section-heading h2 {
+        font-size: 43px;
+    }
+
+    .verdure-home .vd-promo-section {
+        min-height: 470px;
+    }
+
+    .verdure-home .vd-promo-content {
+        padding: 75px 15px;
+    }
+
+    .verdure-home .vd-story-image {
+        height: 260px;
+    }
+
+    .verdure-home .vd-seller-section {
+        padding: 75px 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .verdure-home .vd-slide-content h1 {
+        font-size: 56px;
+    }
+
+    .verdure-home .vd-button {
+        padding: 13px 16px;
+        gap: 13px;
+        font-size: 9px;
+    }
+
+    .verdure-home .vd-category-info {
+        padding: 24px;
+    }
+
+    .verdure-home .vd-category-info h3 {
+        font-size: 34px;
+    }
+
+    .verdure-home .vd-story-content {
+        padding: 24px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .verdure-home *,
+    .verdure-home *::before,
+    .verdure-home *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .verdure-home .vd-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
